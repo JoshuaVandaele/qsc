@@ -17,6 +17,7 @@
 
 """Extracting archives and stuff"""
 
+import os
 from pathlib import Path
 import tarfile
 
@@ -34,6 +35,7 @@ def extract_release(release):
         return
 
     with tarfile.open(archive_path) as f:
-        f.extractall(".")
+        # Use path prefix to bypass MAX_PATH on Windows
+        f.extractall(rf"\\?\{os.path.abspath('.')}")
 
     print("Done")
