@@ -84,9 +84,9 @@ postprocess:
         - modules/Xml.json
     delete_regex:
         - .*\.prl
-        - bin\\.*\.bat
+        - bin\\(?!qtpaths\.bat$).*\.bat
         - bin\\.*\.cmake
-        - bin\\.*\.conf
+        - bin\\(?!target_qt\.conf$).*\.conf
         - bin\\.*\.pl
         - bin\\android.*
         - bin\\Qt6Xml.*
